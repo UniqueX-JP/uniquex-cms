@@ -1,0 +1,81 @@
+{
+  "kind": "collectionType",
+  "collectionName": "offers",
+  "info": {
+    "singularName": "offer",
+    "pluralName": "offers",
+    "displayName": "Offer"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Name": {
+      "type": "string"
+    },
+    "Media": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "brand": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::brand.brand",
+      "inversedBy": "offers"
+    },
+    "Description": {
+      "type": "blocks"
+    },
+    "rules": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::rule.rule",
+      "mappedBy": "offer"
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "Name"
+    },
+    "discount_type": {
+      "type": "enumeration",
+      "enum": [
+        "Percent",
+        "Amount",
+        "Content"
+      ]
+    },
+    "Value": {
+      "type": "decimal",
+      "conditions": {
+        "visible": {
+          "!=": [
+            {
+              "var": "discount_type"
+            },
+            "Content"
+          ]
+        }
+      },
+      "required": false
+    },
+    "start_at": {
+      "type": "datetime"
+    },
+    "end_at": {
+      "type": "datetime"
+    },
+    "coupon_code": {
+      "type": "string"
+    },
+    "Active": {
+      "type": "boolean"
+    }
+  }
+}
